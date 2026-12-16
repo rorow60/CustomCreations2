@@ -1,0 +1,15 @@
+.github/workflows/build.yml     (à créer à la main, code ci-dessous)
+build.gradle.kts
+settings.gradle.kts
+CcCommand.java
+Creation.java
+CreationListener.java
+CustomCreationsPlugin.java
+PackService.java
+PetManager.java
+plugin.yml
+config.yml
+creations.yml
+customcreations-java.zip
+customcreations-bedrock.mcpack
+customcreations_items.json
