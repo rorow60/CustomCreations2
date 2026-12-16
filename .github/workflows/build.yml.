@@ -1,15 +1,23 @@
-.github/workflows/build.yml     (à créer à la main, code ci-dessous)
-build.gradle.kts
-settings.gradle.kts
-CcCommand.java
-Creation.java
-CreationListener.java
-CustomCreationsPlugin.java
-PackService.java
-PetManager.java
-plugin.yml
-config.yml
-creations.yml
-customcreations-java.zip
-customcreations-bedrock.mcpack
-customcreations_items.json
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CustomCreations
+          path: |
+            build/libs/*.jar
+            customcreations-java.zip
+            customcreations-bedrock.mcpack
+            customcreations_items.json
